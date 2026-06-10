@@ -1,0 +1,1034 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Oswald:wght@700&display=swap');
+
+/* PART 1: GLOBAL STYLES (Faseeha Uroob) */
+/* --------------------------------- */
+
+/* --- CSS Variables for Theme Switching --- */
+:root {
+    /* Light Mode (Teal Theme) */
+    --font-color: #222;        /* Neutral dark text */
+    --bg-color: #f9f9f9;       /* Cleaner light background */
+    --primary-color: #2aa2ba;   /* Your new teal */
+    --primary-hover: #248b9f;  /* Darker teal for hover */
+    --secondary-color: #FFFFFF; /* White cards */
+    --border-color: #eee;
+    --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    --card-radius: 20px;
+    
+    /* Fonts */
+    --font-heading: 'Oswald', sans-serif;
+    --font-body: 'Lato', sans-serif;
+}
+
+/* --- Dark Mode --- */
+body:has(.theme-toggle-checkbox:checked) {
+    --font-color: #E0E0E0;
+    --bg-color: #1a202c;        /* Techy dark blue background */
+    --primary-color: #2aa2ba;   /* Your teal stays vibrant */
+    --primary-hover: #248b9f;
+    --secondary-color: #2d3748; /* Lighter dark blue for cards */
+    --border-color: #444;
+    --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    --card-radius: 20px;
+}
+
+/* --- Basic Styles --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    background-color: var(--bg-color); /* Make sure this line exists */
+    color: var(--font-color);
+    transition: background-color 0.3s, color 0.3s;
+
+    background-image: url('images/background_image.png'); 
+    background-repeat: repeat; 
+    background-attachment: fixed; 
+    
+    background-blend-mode: multiply; 
+    scroll-behavior: smooth;
+}
+
+/* Apply heading font to all headers */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    text-transform: uppercase; /* Matches the demo */
+    letter-spacing: 0.5px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- Theme Toggle Switch --- */
+.theme-toggle-checkbox {
+    display: none;
+}
+
+.theme-toggle-label {
+    cursor: pointer;
+    font-size: 1.5rem;
+    position: relative;
+    width: 30px;
+    height: 30px;
+}
+.theme-toggle-label .moon-icon { display: none; }
+.theme-toggle-label .sun-icon { display: block; }
+
+body:has(.theme-toggle-checkbox:checked) .theme-toggle-label .moon-icon { display: block; }
+body:has(.theme-toggle-checkbox:checked) .theme-toggle-label .sun-icon { display: none; }
+
+
+/* --- Header, Logo & Navigation (NEW STYLE) --- */
+.main-header {
+    display: flex;
+    justify-content: space-between; /* This puts logo on left, nav on right */
+    align-items: center;
+    padding: 2rem 3rem; /* Added padding for the sides */
+    background-color: transparent; 
+    box-shadow: none;
+    border-radius: 0;
+}
+
+/* This centers the header on pages without the main container */
+.main-header-contained {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex; 
+    align-items: center;
+}   
+
+.logo-img {
+    width: 80px;
+    height: 80px; 
+    margin-right: 100px; 
+}
+
+
+.main-nav {
+    background-color: var(--secondary-color);
+    border-radius: 50px; /* Pill shape */
+    box-shadow: var(--card-shadow);
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav li {
+    margin: 0 5px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--font-color);
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 10px 15px;
+    border-radius: 50px; /* Pill shape for active/hover */
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.main-nav a:hover {
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+}
+
+.main-nav a.active {
+    background-color: var(--primary-color);
+    color: #000000;
+}
+
+.theme-toggle-label {
+    position: relative; 
+    margin-left: 15px;
+}
+
+
+/* --- Footer --- */
+.main-footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 40px;
+    border-top: 1px solid var(--border-color);
+    color: #ffffff;
+}
+
+/* PART 2: WELCOME PAGE STYLES (Faseeha Uroob) */
+/* --------------------------------- */
+
+/* --- Hero Section --- */
+.hero {
+    text-align: center;
+    padding: 6rem 2rem;
+    background: var(--primary-color);
+    color: #dceff3;
+    border-radius: var(--card-radius);
+    margin: 20px 0;
+    animation: fadeInLoad 1s ease-in-out;
+}
+
+.hero h2 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.cta-button {
+    background-color: var(--primary-color);
+    color: #dee8ea;
+    padding: 12px 30px;
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 50px; /* Pill shape */
+    transition: transform 0.3s, background-color 0.3s;
+    /* This overrides the default hero button style */
+    display: inline-block; 
+}
+
+.cta-button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-3px);
+}
+
+/* --- Featured Section --- */
+.featured-section {
+    padding: 2rem 0;
+}
+
+.featured-section h3 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.featured-card {
+    background: var(--secondary-color);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.featured-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.featured-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.featured-card h4 {
+    font-size: 1.25rem;
+    color: var(--primary-color);
+    padding: 15px 20px 5px;
+}
+
+.featured-card p {
+    padding: 0 20px 20px;
+}
+
+/* --- Keyframe Animations --- */
+@keyframes fadeInLoad {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .main-header {
+        padding: 1rem 0.5rem;
+    }
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        border-radius: 30px;
+        padding: 0.5rem;
+    }
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+    }
+    .main-nav a {
+        font-size: 0.8rem;
+        padding: 8px 12px;
+    }
+    .theme-toggle-label {
+        margin-left: 5px;
+    }
+
+    .hero {
+        padding: 4rem 1rem;
+    }
+
+    .hero h2 {
+        font-size: 2rem;
+    }
+}
+/* ---------------------------------
+  PART 8: WELCOME PAGE ADDITIONS 
+  ---------------------------------
+*/
+
+/* --- About Us Section --- */
+.about-us {
+    background: var(--secondary-color);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    text-align: center;
+    padding: 2.5rem 2rem;
+    margin: 40px 0;
+}
+
+.about-us h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.about-us p {
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* --- Home Updates Grid --- */
+.updates-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.update-card {
+    background: var(--secondary-color);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    padding: 2rem;
+}
+
+.update-card h4 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 1.5rem;
+}
+
+/* --- News Snippet --- */
+.news-snippet-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 2rem;
+}
+
+.news-snippet-list li {
+    margin-bottom: 1rem;
+}
+
+.news-snippet-list a {
+    text-decoration: none;
+    color: var(--font-color);
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+}
+.news-snippet-list a:hover {
+    color: var(--primary-color);
+}
+
+/* --- Event Snippet --- */
+.event-snippet p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.event-snippet p:first-child {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: var(--font-color);
+}
+
+.snippet-button {
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+    padding: 10px 20px;
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 50px;
+    border: 2px solid var(--border-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.snippet-button:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border-color: var(--primary-color);
+}
+
+/* --- Responsive for new sections --- */
+@media (max-width: 768px) {
+    .updates-grid {
+        grid-template-columns: 1fr; /* Stack columns on mobile */
+    }
+}
+/* ---------------------------------
+  PART 3: COMMUNITY NEWS (Faseeha Uroob) 
+  ---------------------------------
+*/
+
+.page-header {
+    background: var(--secondary-color);
+    padding: 2rem;
+    text-align: center;
+    border-radius: var(--card-radius);
+    margin-bottom: 2rem;
+    box-shadow: var(--card-shadow);
+    animation: fadeInLoad 0.5s ease-out;
+}
+
+.page-header h2 {
+    color: var(--primary-color);
+    font-size: 2.2rem;
+}
+
+/* --- CSS Image Carousel --- */
+.carousel-container {
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    margin-bottom: 2rem;
+}
+
+.carousel-container h3 {
+    padding: 1rem;
+    background: var(--secondary-color);
+    margin: 0;
+    text-align: center;
+}
+
+.carousel-slider {
+    display: flex;
+    width: 400%; 
+    animation: slide-animation 15s linear infinite;
+}
+
+.carousel-slide {
+    width: 25%;
+    position: relative;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 500px;
+    object-fit: center;
+}
+
+.carousel-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 132, 152, 0.6);
+    color: #006e9a;
+    padding: 1rem;
+    text-align: center;
+    font-size: 1.1rem;
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+}
+
+@keyframes slide-animation {
+    0%  { transform: translateX(0%); }
+    20% { transform: translateX(0%); }
+    25% { transform: translateX(-25%); }
+    45% { transform: translateX(-25%); }
+    50% { transform: translateX(-50%); }
+    70% { transform: translateX(-50%); }
+    75% { transform: translateX(-75%); }
+    95% { transform: translateX(-75%); }
+    100% { transform: translateX(0%); }
+}
+
+.carousel-slider:hover {
+    animation-play-state: paused;
+}
+
+
+/* --- CSS Accordion --- */
+.accordion-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.accordion-container h3 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.accordion-item {
+    background: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.accordion-toggle {
+    display: none;
+}
+
+.accordion-title {
+    display: block;
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    background: var(--secondary-color);
+    transition: background-color 0.3s;
+    font-family: var(--font-heading);
+}
+
+.accordion-title:hover {
+    background: var(--bg-color);
+}
+
+.accordion-title::after {
+    content: '+';
+    float: right;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 1rem;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+}
+
+.accordion-toggle:checked + .accordion-title {
+    background: var(--bg-color);
+}
+
+.accordion-toggle:checked + .accordion-title::after {
+    content: '−';
+}
+
+.accordion-toggle:checked ~ .accordion-content {
+    max-height: 200px;
+    padding: 1rem;
+}
+
+
+
+/* ---------------------------------
+  PART 4: LOCAL EVENTS (Alishba) 
+  ---------------------------------
+*/
+
+.event-timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto 40px;
+    padding: 2rem 0;
+}
+
+/* The central vertical line */
+.event-timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 100%;
+    background-color: var(--border-color);
+}
+
+/* Container for each event */
+.timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    width: 50%;
+}
+
+/* Place odd items on the left */
+.timeline-item:nth-child(odd) {
+    left: 0;
+    padding-left: 0;
+    padding-right: 60px; /* Space from center */
+    text-align: right;
+}
+
+/* Place even items on the right */
+.timeline-item:nth-child(even) {
+    left: 50%;
+    padding-right: 0;
+    padding-left: 60px; /* Space from center */
+}
+
+/* The "dot" on the timeline */
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    right: -10px;
+    background-color: var(--secondary-color);
+    border: 4px solid var(--primary-color);
+    top: 30px;
+    border-radius: 50%;
+    z-index: 1;
+}
+/* Position the dot for odd (left) items */
+.timeline-item:nth-child(odd)::after {
+    right: -10px;
+    transform: translateX(-50%);
+}
+/* Position the dot for even (right) items */
+.timeline-item:nth-child(even)::after {
+    left: -10px;
+    transform: translateX(-50%);
+}
+
+/* The event card itself */
+.timeline-content {
+    padding: 2rem;
+    background: var(--secondary-color);
+    position: relative;
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    border-top: 5px solid;
+    transition: transform 0.3s ease;
+}
+.timeline-content:hover {
+    transform: translateY(-5px);
+}
+
+/* Category Colors (now on top border) */
+.event-category-market { border-color: #28a745; }
+.event-category-music { border-color: #fd7e14; }
+.event-category-community { border-color: #007bff; }
+.event-category-art { border-color: #dc3545; }
+
+.timeline-content h4 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.timeline-content p {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+.timeline-details {
+    font-size: 0.95rem !important;
+    opacity: 0.8;
+}
+
+.timeline-date {
+    background: var(--primary-color);
+    color: #fff;
+    font-family: var(--font-heading);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    position: absolute;
+    top: -15px;
+}
+/* Position date for odd (left) items */
+.timeline-item:nth-child(odd) .timeline-date {
+    right: 2rem;
+}
+/* Position date for even (right) items */
+.timeline-item:nth-child(even) .timeline-date {
+    left: 2rem;
+}
+
+/* --- Responsive for Timeline --- */
+@media (max-width: 900px) {
+    /* Stack the timeline on mobile */
+    .event-timeline::before {
+        left: 30px; /* Move line to the left */
+    }
+
+    .timeline-item {
+        width: 100%;
+        padding-left: 70px; /* Make space for line */
+        padding-right: 0;
+    }
+    
+    .timeline-item:nth-child(odd) {
+        left: 0;
+        text-align: left;
+        padding-right: 0;
+    }
+    .timeline-item:nth-child(even) {
+        left: 0;
+        padding-left: 70px;
+    }
+
+    .timeline-item::after {
+        left: 30px; /* Move all dots to the line */
+        transform: translateX(-50%);
+    }
+    .timeline-item:nth-child(even)::after {
+        left: 30px;
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-date {
+        left: 2rem; /* All dates on the left */
+    }
+}
+
+/* ---------------------------------
+  PART 5: DIRECTORY (Alishba) 
+  ---------------------------------
+*/
+
+/* ---------------------------------
+  PART 5: DIRECTORY (Alishba) - NEW LIST STYLE
+  ---------------------------------
+*/
+
+.directory-category {
+    margin-bottom: 2.5rem;
+}
+
+.directory-category h3 {
+    font-size: 1.8rem;
+    padding-bottom: 10px;
+    border-bottom: 3px solid;
+    margin-bottom: 1.5rem;
+}
+
+/* Category colors remain the same */
+.category-food h3 { color: #dc3545; border-color: #dc3545; }
+.category-retail h3 { color: #28a745; border-color: #28a745; }
+.category-services h3 { color: #007bff; border-color: #007bff; }
+
+.directory-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.business-profile {
+    display: flex; /* Creates the horizontal layout */
+    align-items: center;
+    background: var(--secondary-color);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    padding: 1.5rem;
+    margin-bottom: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.business-profile:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.profile-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%; /* Makes the image a circle */
+    object-fit: cover;
+    margin-right: 1.5rem;
+    border: 3px solid var(--border-color);
+}
+
+.profile-details {
+    flex: 1; /* Allows details to take remaining space */
+}
+
+.profile-details h4 {
+    font-size: 1.5rem;
+    padding: 0;
+    margin-bottom: 0.5rem;
+}
+
+.profile-details p {
+    font-size: 1rem;
+    padding: 0;
+    margin: 0;
+    margin-bottom: 0.5rem;
+}
+
+.profile-contact {
+    font-weight: bold;
+    color: var(--primary-color);
+    font-size: 1.1rem !important;
+}
+
+/* Responsive for the list */
+@media (max-width: 600px) {
+    .business-profile {
+        flex-direction: column; /* Stack on mobile */
+        text-align: center;
+    }
+    
+    .profile-img {
+        margin-right: 0;
+        margin-bottom: 1rem;
+        width: 120px;
+        height: 120px;
+    }
+    
+    .profile-details h4 {
+        font-size: 1.3rem;
+    }
+}
+
+/* ---------------------------------
+  PART 6: RESOURCES (Hafsa) 
+  ---------------------------------
+*/
+
+/* The navigation card grid */
+.resource-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.resource-nav-card {
+    display: block;
+    background: var(--secondary-color);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    padding: 2.5rem 2rem;
+    text-decoration: none;
+    text-align: center;
+    border-bottom: 5px solid var(--primary-color);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.resource-nav-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+}
+
+.resource-nav-card h3 {
+    font-size: 1.5rem;
+    color: var(--font-color);
+    margin: 0;
+}
+
+/* The content sections */
+.resource-section {
+    background: var(--secondary-color);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    padding: 2rem 2.5rem;
+    margin-bottom: 30px;
+}
+
+.resource-section h3 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 1.5rem;
+}
+
+.resource-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.resource-list li {
+    margin-bottom: 1rem;
+}
+
+.resource-list a {
+    text-decoration: none;
+    color: var(--font-color);
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.resource-list a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+
+/* ---------------------------------
+  PART 7: CONTACT PAGE (Hafsa) 
+  ---------------------------------
+*/
+
+.contact-split-container {
+    display: flex;
+    min-height: 80vh; /* Make it take up most of the screen height */
+}
+
+/* --- Left Side: Map --- */
+.split-map {
+    flex-basis: 50%; /* Map takes left 50% */
+    background: #ccc; /* Fallback color if map doesn't load */
+}
+
+.split-map iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    border: none;
+}
+
+/* --- Right Side: Form --- */
+.split-form {
+    flex-basis: 50%; /* Form takes right 50% */
+    background: var(--bg-color); /* Use theme bg color */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem;
+    overflow-y: auto; /* Allow form to scroll if screen is small */
+}
+
+.form-content-wrapper {
+    max-width: 500px;
+    width: 100%;
+}
+
+.split-form h3 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.split-form p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+/* Form group styles */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-radius);
+    background-color: var(--secondary-color); /* Card color */
+    color: var(--font-color);
+    font-size: 1rem;
+}
+
+/* CSS-Only Validation */
+.validation-message {
+    display: none;
+    color: #dc3545;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+.form-group input:invalid:not(:placeholder-shown):not(:focus),
+.form-group textarea:invalid:not(:placeholder-shown):not(:focus) {
+    border-color: #dc3545;
+}
+
+.form-group input:invalid:not(:placeholder-shown):not(:focus) + .validation-message,
+.form-group textarea:invalid:not(:placeholder-shown):not(:focus) + .validation-message {
+    display: block;
+}
+
+/* Submit button */
+.submit-button {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    font-weight: 700;
+    border-radius: 50px; /* Pill shape */
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: block;
+    width: 100%;
+}
+
+.submit-button:hover {
+    background-color: var(--primary-hover);
+}
+
+/* --- Responsive for Split Screen --- */
+@media (max-width: 900px) {
+    .contact-split-container {
+        flex-direction: column; /* Stack them on mobile */
+    }
+
+    .split-form {
+        padding: 2rem 1.5rem;
+    }
+}
